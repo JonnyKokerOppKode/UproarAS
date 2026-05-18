@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uproar AS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:"DM Sans",sans-serif; background:#fff; color:#111; font-size:16px; line-height:1.6; }
+
+  nav {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 6%; height:56px;
+    border-bottom:1px solid #ddd;
+    position:sticky; top:0; background:#fff; z-index:10;
+  }
+  .logo { display:flex; align-items:center; gap:9px; text-decoration:none; }
+  .logo img { height:28px; }
+  .logo-name { font-size:0.9rem; font-weight:500; color:#111; }
+  .nav-links { display:flex; gap:1.4rem; list-style:none; }
+  .nav-links a { font-size:0.85rem; color:#444; text-decoration:none; }
+  .nav-links a:hover { color:#111; }
+  .nav-links a:focus-visible { outline:2px solid #3B4BC8; outline-offset:3px; border-radius:2px; }
+  .nav-links a.cta { color:#3B4BC8; font-weight:500; }
+
+  section { padding:72px 6%; border-top:1px solid #ddd; }
+  .alt { background:#f8f8f6; }
+
+  /* HERO */
+  #hjem {
+    border-top:none;
+    padding-top:80px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4rem;
+    align-items:center;
+    min-height:88vh;
+  }
+  .hero-left {}
+  .kicker { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:#3B4BC8; margin-bottom:1rem; }
+  h1 { font-size:clamp(2rem,4.5vw,3.4rem); font-weight:400; line-height:1.1; color:#111; margin-bottom:1rem; letter-spacing:-0.01em; }
+  h2 { font-size:1.3rem; font-weight:500; margin-bottom:0.5rem; }
+  .hero-sub { font-size:0.95rem; color:#444; max-width:400px; font-weight:300; margin-bottom:2rem; }
+  .sub { font-size:0.88rem; color:#555; font-weight:300; margin-bottom:2.4rem; }
+
+  .btns { display:flex; gap:0.6rem; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:8px 18px; border-radius:4px; font-size:0.83rem; text-decoration:none; border:1px solid #111; color:#111; font-family:"DM Sans",sans-serif; cursor:pointer; background:transparent; transition:background 0.15s, color 0.15s; }
+  .btn:hover { background:#111; color:#fff; }
+  .btn:focus-visible { outline:2px solid #3B4BC8; outline-offset:3px; }
+  .btn.filled { background:#111; color:#fff; }
+  .btn.filled:hover { background:#3B4BC8; border-color:#3B4BC8; }
+
+  /* HERO IMAGE */
+  .hero-right {
+    aspect-ratio: 4/3;
+    border:1px solid #ddd;
+    border-radius:8px;
+    overflow:hidden;
+    background:#f0f0ee;
+    position:relative;
+  }
+  .hero-right svg {
+    width:100%; height:100%;
+  }
+
+  /* TJENESTER */
+  .tjenester-list { border-top:1px solid #ddd; }
+  .tjeneste-row { display:grid; grid-template-columns:1.4rem 1fr 2fr; gap:1.5rem; padding:1.2rem 0; border-bottom:1px solid #ddd; align-items:start; }
+  .t-num { font-size:0.72rem; color:#888; padding-top:2px; }
+  .t-name { font-size:0.9rem; font-weight:500; }
+  .t-desc { font-size:0.85rem; color:#444; font-weight:300; line-height:1.6; }
+
+  .om-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; }
+  .om-text p { font-size:0.88rem; color:#444; font-weight:300; line-height:1.8; margin-bottom:0.7rem; }
+  .om-text a { color:#3B4BC8; }
+  .facts { border-top:1px solid #ddd; }
+  .fact { display:flex; justify-content:space-between; padding:0.7rem 0; border-bottom:1px solid #ddd; font-size:0.85rem; }
+  .fact-k { color:#555; font-weight:300; }
+  .fact-v { font-weight:400; }
+
+  .links-list { border-top:1px solid #ddd; }
+  .link-row {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1rem 0; border-bottom:1px solid #ddd;
+    text-decoration:none; color:#111; transition:color 0.15s;
+  }
+  .link-row:hover { color:#3B4BC8; }
+  .link-row:focus-visible { outline:2px solid #3B4BC8; outline-offset:3px; border-radius:2px; }
+  .link-left { display:flex; flex-direction:column; gap:0.15rem; }
+  .link-name { font-size:0.9rem; font-weight:500; }
+  .link-desc { font-size:0.8rem; color:#666; font-weight:300; }
+  .link-row:hover .link-desc { color:#3B4BC8; }
+  .link-arrow { font-size:0.85rem; color:#bbb; }
+  .link-row:hover .link-arrow { color:#3B4BC8; }
+
+  .kontakt-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+  .k-label { font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:#666; margin-bottom:0.3rem; margin-top:1.2rem; }
+  .k-label:first-child { margin-top:0; }
+  .k-info a, .k-info p { display:block; font-size:0.85rem; color:#444; text-decoration:none; line-height:1.9; font-weight:300; }
+  .k-info a:hover { color:#3B4BC8; }
+  .some-row { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.3rem; }
+  .some-tag { font-size:0.76rem; color:#444; border:1px solid #ccc; padding:3px 10px; border-radius:3px; text-decoration:none; }
+  .some-tag:hover { border-color:#111; color:#111; }
+  .some-tag:focus-visible { outline:2px solid #3B4BC8; outline-offset:2px; }
+
+  .form { border-top:1px solid #ddd; }
+  .f-row { border-bottom:1px solid #ddd; padding:0.8rem 0; }
+  .f-row label { display:block; font-size:0.7rem; color:#555; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.25rem; }
+  .f-row input, .f-row textarea { width:100%; border:none; outline:none; font-family:"DM Sans",sans-serif; font-size:0.88rem; font-weight:300; color:#111; background:transparent; resize:none; }
+  .f-row input:focus, .f-row textarea:focus { background:#f8f8f6; }
+  .f-row textarea { min-height:80px; }
+  .f-submit { margin-top:1.2rem; }
+
+  footer {
+    border-top:1px solid #ddd; padding:1.4rem 6%;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:1rem;
+  }
+  .f-brand { display:flex; align-items:center; gap:8px; }
+  .f-brand img { height:22px; }
+  .f-brand span { font-size:0.85rem; font-weight:500; }
+  .f-links { display:flex; gap:1.2rem; list-style:none; }
+  .f-links a { font-size:0.78rem; color:#555; text-decoration:none; }
+  .f-links a:hover { color:#111; }
+  .f-copy { font-size:0.73rem; color:#888; }
+
+  @media(max-width:720px) {
+    #hjem { grid-template-columns:1fr; min-height:auto; }
+    .hero-right { display:none; }
+    .om-grid, .kontakt-grid { grid-template-columns:1fr; gap:2rem; }
+    .tjeneste-row { grid-template-columns:1fr; gap:0.2rem; }
+    .t-num { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Hovednavigasjon">
+  <a href="#hjem" class="logo" aria-label="Uproar AS – til toppen">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAHQAVYDASIAAhEBAxEB/8QAHAABAAIDAQEBAAAAAAAAAAAAAAUHAgYIBAMB/8QASxAAAQMCAgMKCggEBQMFAAAAAAECAwQFBhESITEHCBM2QVFhcYGxFCIyVXOEkZTD0yNCRmJ0gqHBFSRSwjNDcpLRU+HwY4Oz0vH/xAAbAQEAAQUBAAAAAAAAAAAAAAAABQECAwQHBv/EADURAQABAwEEBwcEAwADAAAAAAABAgMEEQUhcbESMTIzQVGBBhMiYZHB0TSh4fAUNbJCRFL/2gAMAwEAAhEDEQA/AOMgAAAAAAAAAAAAAHpt1DV3CpbTUVPJPK76rU2dK8ydKlh4a3PoINGovT0nk2pAxfETrXl6tnWbeLhXsmdKI3efgxXL1NvraRYMP3O9y6NFAvBouTpn6mN7eXqQszDWC7XadGedErKtNfCSN8Vq/db+65r1GyQxRQRNhhjZHGxMmsYmSInQhmeow9k2cf4qviq/vVCOu5NVe6N0KRxxxtuXpl7kIUmsccbbl6Ze5CFPJ5PfV8Z5pO32IAAYF4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABsWGsIXS9K2XQ8FpF/zpE2p91OXu6TJas13qujRGsraq4pjWZa+xjnvaxjVc5y5I1EzVVN1w1gCsq9CouznUkK6+CT/ABHJ0/09/Qbxh3DVrsbEWmh4SoyydPJrevVzJ1Eyekw9h00/Ff3z5eDQu5kzuoeS1W2htdMlPQUzII+XRTW7pVdqr1nrAJ+mmKY0pjSGlMzM6yAAqKRxxxtuXpl7kIUmsccbbl6Ze5CFOfZPfV8Z5pu32IAAYF4AAAAAAAAAAAAAAAAAAAAAAAAAeq12+uutdHQ22jnq6mVcmRQsVzl7ECkzERrLyg2vHmAr9gqktc188FY+4tkVkMUqvfHoaOaP1aOfjpsVeU1QrNM0zpKy1dou09OidYAAUZAAAAAAAAAkbHZbleZ+CoKdz0RfGkXUxnWv7bTb8G4Gp6qkguV0m4SKVqPjgjVURUXZpLt7E9pYlLTwUsDYKaFkMTEyaxjckTsJzC2LXdiK7s6R+/8ADTu5cU7qd8tWw1ga223Rnrcq2qTX4yfRtXoTl61/Q20A9NYx7dino240hH111VzrVIADMtAAAAAFI44423L0y9yEKTWOONty9MvchCnPsnvq+M803b7EAAMC8AAAAAAAAAAAAAAAAAAAAAD9aiucjWoqqq5IicpuW5/ubYnxlI2ShpfBrfnk6tqEVsfTo8r16u1UOkNzvcrwxg5I6mKD+IXNuta2paiuav3G7Gdma9Kme3Yqr3+CJz9s4+JrTr0qvKPv5KU3OdxK/wCIODrr8r7Lbna0a9v8xInQ1fJ63exTonB2EcP4SoPBLHb46fST6SVfGll/1OXWvVsTkRCeBv27NNvqeLztqZGZOlc6U+UdX8qB34WzC3rfwTn46B34WzC3rfwTn40MnvZez2F+gt+vOQAGBLgAAAAAAALzwfxWtn4ZncSpFYP4rWz8MzuJU6Fj91Twjkg6+1IADMtAAAAAAAAUjjjjbcvTL3IQpNY4423L0y9yEKc+ye+r4zzTdvsQAAwLwAAAAAAAAAAAAAAAAH3oaSqrquOkoqaWpqJV0WRRMVznLzIibS7dzncFqang6/GUzqWLU5KCByLI5Pvv2N6kzXpQvot1VzpTDTy8+xh09K7Vp8vGfRUWFsNXzE9xShsdvmq5frq1MmRpzucupqdZ0Judbhlns/B1+J5GXauTJyU6Ivg8a9KLrf25J0FqWO0Wyx26O32ihgoqWPyY4m5Jnzrzr0rrU9xv28amnfO+Xjc/b9/I1ptfDT+/1/DGKOOKJsUTGxxsRGta1MkRE5EQ+hiZGygQABVQO/C2YW9b+Cc/HQO/C2YW9b+Cc/EXk97Lomwv0Fv15yAAwJcAAAAAAABeeD+K1s/DM7iVIrB/Fa2fhmdxKnQsfuqeEckHX2pAAZloAAAAAAACkcccbbl6Ze5CFJrHHG25emXuQhTn2T31fGeabt9iAAGBeAAAAAAAAAAAAABZu5zuN4jxPwVbcWus9rdk7hJmfSyt+4z91yTXmmZsG9UslpuVwvdwr6CCqqaHwfwV8rdLgldwukqIurPxW69qZajpA3bGNFcdKp5XbO3bmNcqx7MaTHXPGNd38tbwRgfDmDqTgrNQNbM5uUlVL400nW7kToTJOg2QA34iIjSHjLl2u7VNdc6zIACgGRiZBWAABVQO/C2YW9b+Cc/HQO/C2YW9b+Cc/EXk97Lomwv0Fv15yAAwJcAAAAAAABeeD+K1s/DM7iVIrB/Fa2fhmdxKnQsfuqeEckHX2pAAZloAAAAAAACkcccbbl6Ze5CFJrHHG25emXuQhTn2T31fGeabt9iAAGBeAAAAAAAAAAAAAL93oX2o9U+MdAHP+9C+1HqnxjoAlsbuoc32/wD7C56f8wAAzocABavDIxMgrAAAqoHfhbMLet/BOfjoHfhbMLet/BOfiLye9l0TYX6C3685AAYEuAAAAAAAAvPB/Fa2fhmdxKkVg/itbPwzO4lToWP3VPCOSDr7UgAMy0AAAAAAABSOOONty9MvchCk1jjjbcvTL3IQpz7J76vjPNN2+xAADAvAAAAAAAAAAAAAF+70L7UeqfGOgDn/AHoX2o9U+MdAEtjd1Dm+3/8AYXPT/mAAGdDgALV4ZGJkFYAAFVA78LZhb1v4Jz8dA78LZhb1v4Jz8ReT3suibC/QW/XnIADAlwAAAAAAAF54P4rWz8MzuJUisH8VrZ+GZ3EqdCx+6p4RyQdfakABmWgAAAAAAAKRxxxtuXpl7kIUmsccbbl6Ze5CFOfZPfV8Z5pu32IAAYF4AAAAAAAAAAAAAv3ehfaj1T4x0Ac/70L7UeqfGOgCWxu6hzfb/wDsLnp/zAADOhwAFq8MjEyCsAACqgd+Fswt638E5+Ogd+Fswt638E5+IvJ72XRNhfoLfrzkABgS4AAAAAAAC88H8VrZ+GZ3EqRWD+K1s/DM7iVOhY/dU8I5IOvtSAAzLQAAAAAAAFI44423L0y9yEKTWOONty9MvchCnPsnvq+M803b7EAAMC8AAAAAAAAAAAAAX7vQvtR6p8Y6AOf96F9qPVPjHQBLY3dQ5vt//YXPT/mAAGdDgALV4ZGJkFYAAFVA78LZhb1v4Jz8dA78LZhb1v4Jz8ReT3suibC/QW/XnIADAlwAAAAAAAF54P4rWz8MzuJUisH8VrZ+GZ3EqdCx+6p4RyQdfakABmWgAAAAAAAKRxxxtuXpl7kIUmsccbbl6Ze5CFOfZPfV8Z5pu32IAAYF4AAAAAAAAAAAAA6A3okapBiWXNMnOpWonUkq/uX6UtvTaZWYOu1Yqf4tw4NPyxtX+8uklseNLcOa7cq6WfcnhygABnRIAC1eGRiZBWAABVQO/C2YW9b+Cc/F+b7+ZHVWGafVmyOpft1+MsSf2lBkXk95Louw40wLfrzkABgSwAAAAAAAC88H8VrZ+GZ3EqRODlRcLWxUVF/lmdxLHQsfuqeEckHX2pAAZloAAAAAAACkcccbbl6Ze5CFJvHTVbi64oqZLwuftRCEOfZPfV8Z5pu32IAAYF4AAAAAAAAAAAB+oiqqIiKqrsRAOtd7pQLRblNue5qtfVSSzuTrerUX/a1FLHIfCFsSzYVtVqyyWkpIondLkaiKvtzJgmrdPRpiHKMy777IrueczP7gAL2sAAtXhkYmQVgAAVczb7Sq4THFrpEXNIbaj16FdI/9moUyWNvj63wvdZuUaLm2lihhRf8A22uX9XKVyRN6dbkumbLo6GHbj5R++8ABib4AAAAAAAC7cCuR2Ebcqf8ASy9iqhNmt7mkvCYOpEzzWN0jV1/fVf3NkOgYc9LHon5RyQl2NK54gANhYAAAAAAAApndIjWPGVdq1P0HJ2sb++Zrpu26/SrHe6WrRMmzwaPW5qrn+ioaSeD2hR0MmuPnz3pmxOtuAAGmygAAAAAAAAAAG1bktmW/botlt6s0ovCUmmTk0I/Hci9aNy7TVS+d6dh/SnuuJ5mamIlHTr0rk6T+z2qZbNHTriEftTJ/xsSuvx00jjO50CZmBmTDl4AAAALV4ZGJkFYACKxfcks2FbrdVXJaSjlmb0ua1VRPbkJnTevopmuqKY8XGe6FcEuuOr5cGuRzJq+ZWKn9GmqN/REIELrXNQQszrOrq1uiKKYpjwAAUXgAAAAAAALT3IZ0fYKmnVdcVSq9itT90U3UrLcdqtC511Gq6pYUkROlq5f3Fmnt9k3OniU/LciMmnS5IACRYAAAAAAAAGqbqFtWuw2tRG3OSjdwupNejsd+y9hUR0PIxsjHMe1HNcio5FTUqcxSOMLJJY7xJT5KtO/N8D15W83Wmxf+55jbuLMVRfp6uqfskMO5u6EoYAHnm8AAAAAAAAAAD6U0EtTUxU1PG6SaV6MjY1M1c5VyRE7Ttbc7w7HhXBtusjUaskESLO5PrSu1vXqzVcuhEKK3s2C3XO+OxXXRfydvdo0qOTVJPlt6moufWqcynSpI4lvSOlPi8R7S50XLkY9M7qd88f4+4ZmBmbjywAAAALV4ZGJkFYCr981d/wCHbmM1Ix2UlxqY6dMtuii6buzxMu0tA5q32N68KxRbLFG7NlDTrNJkv15F2L1Na1fzGHIq6NuUrsWx77Mojwjf9P5UqACKdHAAAAAAAAAABN4FrfAMVUMqrkx8nBO5sneL3qi9hdpzw1Va5HNVUVFzRU5C+cP17bnZaSuRUzljRXZcjtjk9qKem2Be+Gq1PH+/sj82jfFT3AA9E0QAAAAAAAAjMSWWlvltdSVKaLk1xSImuN3On7oSYLK6KblM01RrEqxM0zrCiL/Zq6yVq01bHln5EieTInOikcdAXGhpLjSupa2Bk8TtrXJs6UXkXpQpvGdttdrui09srlqETPTYqZ8EvNpcv7Hkdo7MnF+Omfh/f+UnYyPebp60GACIbQAAAAAGz7m+DLljXEEduo2OZTMVHVdTl4sLOfpcvInL1Iqktub7l2IcYyx1HBOt9pVUV1ZM1fGT/wBNv116dnSdR4Pw1acKWWO02en4KFq6T3O1vldyucvKv/4mo2bGPNc61dTz+19uW8Smbdqda+XH5/J67BaaGxWaltFthSGkpY0ZG3l6VVeVVXNVXlVT3gEnEaPAVVTVM1T1yGZgZlVAAAAAWrwyMTIKwxkeyON0kjkaxqKrnKuSIicpw7jy9uxHjG63tyqraqpc6PPakaamJ2NRqdh1FvgsRph/c3rWRSaNVcf5OHJdeTkXTX/YjtfOqHIRo5de+KXsvZnG0orvz47o+/8AfkAA0nqgAAAAAAAAAACyNyG6I6CptEjvGYvDRZ8y6nJ7cl7VK3PfYLlLabvT18Wa8E7xmp9Zq6lT2G3g5P8Aj36a/Dx4MV637yiYXyD5000VTTx1EL0fFK1HscnKipmin0PeROsawhgAFQAAAAAD51VRBS076iplZFExM3PcuSIhHYjv9vsVLwtXJnI5Po4W+W//AITpKlxNiO4X6o0qh/B07VzjgYvit6V516e4jc7advFjoxvq8vyz2ceq5v8ABO4wxzPXadFaHPgpV1Om2PkTo/pT9erYaSD7UNJVV1ZFR0VPLUVEzkbHFE1XOevMiJtPIZGTcya+lcnWUnTRTbp3bofEs7cs3IbrixrLldHS2y0OTNj1b9LP/oRdjfvLq5s+Tf8Acn3Faa28FeMXxx1VYmTo6HU6KJed/I93R5KdPJdTURMkRMkTYhns4mu+t5PavtJFOtrEnf8A/X4/Kg7nvdnaSutuKE0eRlRSa0/M137EQm97xPpLnerPlyLnJ/8AQ6UBsTi2p8ENR7RZ9MadPX0hQVr3uztNHXPE6aCbWU9LrX8znavYpYGFdyLBFgeyZttW41LFzSaudwuS9DckZ+mZvoLqbFunqhr39sZt+NK7k6fLdyERERERMkTYgQBDKjWQAC8MzAzAAAAAC1eGRiazuo4qiwdgytu7lb4To8FSMX68zkXR7E1uXoRSkzERrLLZt1Xa4op65c975XFCXzHa2umk0qO0NWBMlzRZl1yL2ZI38ilWGc0kk0r5pXufI9yuc5VzVVXWqqYEPXVNdUzLqGLj049mm1T4QAAtbAAAAAAAAAAAAAAsrcovnCwOslQ/x48306qu1vK3s2+3mN+OfaKpmo6uKqp3qyWJyOY5ORULvwxeIL5aY6yHJr/Jljz8h/Kn7oes2Nm+8o9zV1x1cP4RmXZ6M9OOqUmACcagAfKrqaekpn1NVMyGFiZue9ckQpMxEayPqadjDG1NbNOjtqsqaxNTnbWRL0869Ht5jXcYY4nr9OitKvp6VdTpdj5E6P6U/XuNKPO5+2eu3Y+v4/Lfs4njX9H3rauprap9TVzPmmeubnuXNVPgC0NyncjuWKFiul54W32ZcnN1ZS1CfcRdjfvL2Iu1PO001Xat2+WbKyrOJb95dnSP71NRwLg2+YxuiUVops2NVOGqJM0ihTncvPzImtTqTc23PLHgmj/lGeFXF7cp62VqabudGp9RvQnaqmwWC0W2xW2K22mjipKWJPFjjT9VXaqryqutSRJOzjU29875c+2rty7nTNFPw0eXnx/AE2gJtNhBv0ABUABSVYAgCBVkAAvDMwMwAAAAAtXhyjviMapibFy2yhm07Za1dExUXVJLse/pTVop1KvKXBvgceJhXDa2ugmVt4uTFbGrV1wxbHSdC8idOa8hygaWVd/8Iev9nNn/APtVx8o+8/b6gANF64AAAAAAAAAAAAAAAAJnCN+nsNzSdmb6d+TZ48/Kbzp0pyEMC+3cqtVxXTOkwpVTFUaS6CoaqnrqSKrpZEkhlbpNcnKfYpTC+KLjYNOOnSOaB65uikzyRedMtimy1e6S99vc2lt3A1a6kc9+kxvTsTNeg9bY21j1W9bk6T5fhGV4lcVfD1NwxJf7fYqbhKuTSlcn0cLfLf8A8J0lS4lxDcL7U6dS/Qhav0cDV8Vv/K9JG1tVUVtS+pqpnzTPXNz3LmqnxILO2ncyp6MbqfL8tyzj029/iH3t9HV3CtioqGnlqamZ2jHFG1XOcvMiITmBMGXzGVz8EtNP9GxU4epk1RQp0rz8yJrU6h3ONz6x4JosqOPwmvkblPWytTTfzo3+lvQnaqmpZx6ru/wR21NtWcCOj2q/L8+TSdyrcXpbWsN3xYyKsrkydHReVFCv3+R7ujyU6dSlypqTJACVt26bcaUud5mdezLnvLs68o4P1u0zMG7TMulqwBNoCbSir9AAVAAUlWAIAgVZAALwzMDMAAABCY3xNbsJYdqL1c3/AEcSZRxovjSvXyWN6V/RM15D2327W+x2moul0qmU1JTt0pJHdyc6rsRE1qpyHusY8rcc4gWpejoLdTqrKKmVfJbn5TuTTXVn2JyGvevRbj5pnZOzKs65v3UR1z9kFi6/3DE+IKq9XOTSqKh+einkxt+qxvQiav8AuRIBFzOs6y6LRRTRTFNMaRAACi4AAAAAAAAAAAAAAAAAAAAAC0tynciuWJ1iul74W3WdcnNTLKWoT7qL5LfvL2Iu1K2tlZJb7hT10LIZJIJEka2aNHsVUXPJWrqVDp3c03X7JiZsVBdVjtN1XJqMc76GZfuOXYv3V18yqbGNRbqq+OUJtzJzLFnXGp4z4x6ffwWBY7TbbJbIrbaqOKkpYkybHGmSda8qqvKq61PaATERpuhzOqqapmqqdZkAAUfrdpmYN2mZSVYAm0BNpRV+gAKgAKSrAEAQKsgAF4ZmBmAI/EV6tmH7TNdbvVspaSFM3PdyryIibVVeREIPdEx/YcE0HCXGfhqx7c4KKJc5JOlf6W/eXszXUcq7oWOL5ja6eF3SbQp41XwekjVUihToTldzuXWvQmSJr3sim3ujrTWy9jXc2Yqq3Uefnw/KS3W90S4Y5u2SadNaKdy+C0ufZpv53L7ETUnKq6MARlVU1TrLoNixbsW4t240iAAFrKAAAAAAAAAAAAAAAAAAAAAAAAAACw8AbreJsLJHSTyfxW2tyTweocumxvMx+1Opc0TmL7wTun4TxVoQ01d4HWuyTwWryY9V5mrnk7sXPoOQQbFrJrt7uuEHn7AxcvWqI6NXnH3h3mDkDCO6djHDSMipLm6qpWakpqzOViJzJr0mp1KhbOGN36y1WhFf7XU2+RckWaBeGj61TU5OpEcb1GXbq69zyWX7N5ljfRHTj5df0/Gq527TMgcO4uwzf9H+EXyiqnr/AJbZEST/AGLk5PYTxsaxO+EJXbrtz0a40n5gTaAm0LX6AAqAApKsAQBAqyBrGJsf4Pw616XO+0jZmbYIncLLnzaLc1TtyQqTF++Cmej6fCtpSJFTJKqt1u60jauSdqr1GKu9RR1yk8XZWVldijd5zuj+8F73e5W+0UElfc6yCjpo08aWV6NanR19BR+6Nu9JlJb8Fw9C3Cdn/wAbF73ezlKVxJiK94jrVrL3cqitlz8XhHeKzoa1NTU6ERCKNK5l1Vbqdz1eB7N2bMxXfnpT5eH8/wB3PRcK2ruFbLW11TLU1MrtKSWV6uc5elVPOAaj0kRERpAAAqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmpc0NjsmOsYWbRS3YjuMTG+TG+VZI0/I/Nv6GuArFUx1Mdy1RdjSumJj571q2rd4xrS5NrI7ZcG8qywKxy9rFRP0Nmt++J2Nr8Ldb4Kz+1WdfKUIDLGRcjxRtzYeBc67cemscnStNvhMLOT+Zs15jXL/LbE/X2vQ9L93/BTWNclDfHqu1qU8ebevOTuOYQX/wCXca0+zWDM9U/V0pU74TC7c/BrLeJNWrhGxs19j1Iiv3xSZK2gwqufI+as/tRn7lBApOVcnxZKPZ3Ap66NfWVr3fd5xpVo5tFFbbc1djo4Fe9O16qn6GkX3GuLL4jmXTEFwnjd5UXCqyNfyNyb+hr4MVV2urrlv2dn4tjfbtxHpv8AqAAsbgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHsslC+5XaloWZ5zSI1VTkTlXsTNQPGDb8e2G3W+lp660Ivg6yvgm8dXZPaq8/U72EBhy2PvF5p7e1+gkrl0nZeS1EzVfYgEeDcKmqwZQ1slvWy1NTHE9Y31K1Co5VRclVERUTuIjFtsobdXs/htYyppJ2cIxUeiuZ91cgIYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGUSMWViSuc2NXJpOa3SVE5VRM0zXozQ9/A2PzjcfcWfNI4ASPA2PzjcfcWfNHA2PzjcfcWfNI4ASPA2PzjcfcWfNHA2PzjcfcWfNI4ASPA2PzjcfcWfNHA2PzjcfcWfNI4ASPA2PzjcfcWfNHA2PzjcfcWfNI4ASPA2PzjcfcWfNHA2PzjcfcWfNI4Ae2pjtTYHLTVtbJLq0WyUjWNXXyqki5aug8QAA27c/Y2hprniKZqaNHCrIc9iyO/8RPzGom6z3pMP4WttDaqqllqps5qpW6MiNVfqrtRF2J+UD54Rc684fvFilcr53N8Kgz1qr02+1cvaprdkuM1pusFfAiK+F2ei7YqKmSp7FU2CzY1ujLpTLWSQLTLIiS6MDWrorqVc0Tk2nmr1tFvxvJJIkFfbHyK9Ujej00XJyZLtaq7OgD2VLsH32odO6eqs9XM5VfpN04lcvL/AOZEHiSyVNjrGQzPjljlbpxSxr4r2k1WYZtlXVvq7fiG1xUMjtJGyyaL40Xk0ejpyPJja50VY6gt9ve6Wmt8HAtmcn+IuSIq9Xip+oGuH1pW07pkSqllii5XRxo93sVyd58gBI8DY/ONx9xZ80cDY/ONx9xZ80jgBI8DY/ONx9xZ80cDY/ONx9xZ80jgBI8DY/ONx9xZ80cDY/ONx9xZ80jgBI8DY/ONx9xZ80cDY/ONx9xZ80jgBI8DY/ONx9xZ80cDY/ONx9xZ80jgBI8DY/ONx9xZ80+FZHbmRotHVVUz89aS0zY0ROtHu7jygAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//Z" alt="Uproar AS logo">
+    <span class="logo-name">Uproar AS</span>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#tjenester">Tjenester</a></li>
+    <li><a href="#om-oss">Om oss</a></li>
+    <li><a href="#lenker">Lenker</a></li>
+    <li><a href="#kontakt" class="cta">Kontakt</a></li>
+  </ul>
+</nav>
+
+<section id="hjem">
+  <div class="hero-left">
+    <div class="kicker">Kreativt digitalbyrå · Oslo</div>
+    <h1>Vi hjelper bedrifter<br>bruke KI riktig.</h1>
+    <p class="hero-sub">Uproar AS spesialiserer seg på kunstig intelligens som verktøy – for raskere, smartere og mer kreativ produksjon.</p>
+    <div class="btns">
+      <a href="#tjenester" class="btn filled">Se tjenester</a>
+      <a href="#om-oss" class="btn">Om oss</a>
+      <a href="#lenker" class="btn">Lenker</a>
+      <a href="#kontakt" class="btn">Kontakt</a>
+    </div>
+  </div>
+
+  <div class="hero-right" role="img" aria-label="Illustrasjon av KI og datanettverk">
+    <svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="450" fill="#f5f5f2"/>
+
+      <!-- Grid lines -->
+      <g stroke="#e0e0dc" stroke-width="1">
+        <line x1="0" y1="75" x2="600" y2="75"/>
+        <line x1="0" y1="150" x2="600" y2="150"/>
+        <line x1="0" y1="225" x2="600" y2="225"/>
+        <line x1="0" y1="300" x2="600" y2="300"/>
+        <line x1="0" y1="375" x2="600" y2="375"/>
+        <line x1="75" y1="0" x2="75" y2="450"/>
+        <line x1="150" y1="0" x2="150" y2="450"/>
+        <line x1="225" y1="0" x2="225" y2="450"/>
+        <line x1="300" y1="0" x2="300" y2="450"/>
+        <line x1="375" y1="0" x2="375" y2="450"/>
+        <line x1="450" y1="0" x2="450" y2="450"/>
+        <line x1="525" y1="0" x2="525" y2="450"/>
+      </g>
+
+      <!-- Connection lines -->
+      <g stroke="#3B4BC8" stroke-width="1" opacity="0.25">
+        <line x1="300" y1="225" x2="150" y2="120"/>
+        <line x1="300" y1="225" x2="450" y2="120"/>
+        <line x1="300" y1="225" x2="120" y2="300"/>
+        <line x1="300" y1="225" x2="480" y2="310"/>
+        <line x1="300" y1="225" x2="220" y2="370"/>
+        <line x1="300" y1="225" x2="400" y2="360"/>
+        <line x1="150" y1="120" x2="80" y2="180"/>
+        <line x1="150" y1="120" x2="220" y2="65"/>
+        <line x1="450" y1="120" x2="520" y2="70"/>
+        <line x1="450" y1="120" x2="510" y2="190"/>
+        <line x1="120" y1="300" x2="60" y2="360"/>
+        <line x1="480" y1="310" x2="550" y2="370"/>
+      </g>
+
+      <!-- Teal accent lines -->
+      <g stroke="#3ECFB2" stroke-width="1" opacity="0.4">
+        <line x1="300" y1="225" x2="150" y2="120"/>
+        <line x1="300" y1="225" x2="480" y2="310"/>
+      </g>
+
+      <!-- Outer nodes -->
+      <g fill="#fff" stroke="#3B4BC8" stroke-width="1.5" opacity="0.6">
+        <circle cx="150" cy="120" r="10"/>
+        <circle cx="450" cy="120" r="10"/>
+        <circle cx="120" cy="300" r="10"/>
+        <circle cx="480" cy="310" r="10"/>
+        <circle cx="220" cy="370" r="8"/>
+        <circle cx="400" cy="360" r="8"/>
+        <circle cx="80" cy="180" r="7"/>
+        <circle cx="220" cy="65" r="7"/>
+        <circle cx="520" cy="70" r="7"/>
+        <circle cx="510" cy="190" r="7"/>
+        <circle cx="60" cy="360" r="6"/>
+        <circle cx="550" cy="370" r="6"/>
+      </g>
+
+      <!-- Center node -->
+      <circle cx="300" cy="225" r="22" fill="#3B4BC8" opacity="0.9"/>
+      <circle cx="300" cy="225" r="14" fill="#fff"/>
+      <circle cx="300" cy="225" r="6" fill="#3ECFB2"/>
+
+      <!-- Small label -->
+      <text x="300" y="260" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#999" letter-spacing="1">AI</text>
+    </svg>
+  </div>
+</section>
+
+<section id="tjenester" class="alt">
+  <h2>Tjenester</h2>
+  <p class="sub">Hva vi tilbyr</p>
+  <div class="tjenester-list">
+    <div class="tjeneste-row">
+      <span class="t-num" aria-hidden="true">01</span>
+      <span class="t-name">KI-rådgivning</span>
+      <span class="t-desc">Vi hjelper bedrifter med å forstå og ta i bruk kunstig intelligens på en måte som faktisk fungerer i hverdagen.</span>
+    </div>
+    <div class="tjeneste-row">
+      <span class="t-num" aria-hidden="true">02</span>
+      <span class="t-name">Merkevarebygging</span>
+      <span class="t-desc">Vi definerer hvem du er og hjelper deg kommunisere det tydelig og konsistent på tvers av alle flater.</span>
+    </div>
+    <div class="tjeneste-row">
+      <span class="t-num" aria-hidden="true">03</span>
+      <span class="t-name">Digital markedsføring</span>
+      <span class="t-desc">Strategi og innholdsproduksjon der målgruppen din faktisk befinner seg.</span>
+    </div>
+    <div class="tjeneste-row">
+      <span class="t-num" aria-hidden="true">04</span>
+      <span class="t-name">Innholdsproduksjon</span>
+      <span class="t-desc">Tekst, bilde og video – produsert effektivt med KI som verktøy, kvalitetssikret av mennesker.</span>
+    </div>
+  </div>
+</section>
+
+<section id="om-oss">
+  <div class="om-grid">
+    <div class="om-text">
+      <h2>Om oss</h2>
+      <p style="margin-top:0.8rem;">Uproar AS er et kreativt byrå som spesialiserer seg på bruk av kunstig intelligens. Vi hjelper bedrifter med å produsere raskere, smartere og mer kreativt.</p>
+      <p>Besøk oss på <a href="https://www.uproar.no" target="_blank" rel="noopener">www.uproar.no</a></p>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="fact-k">Grunnlagt</span><span class="fact-v">2019</span></div>
+      <div class="fact"><span class="fact-k">Lokasjon</span><span class="fact-v">Oslo, Norge</span></div>
+      <div class="fact"><span class="fact-k">Prosjekter</span><span class="fact-v">120+</span></div>
+      <div class="fact"><span class="fact-k">Klienter</span><span class="fact-v">40+</span></div>
+      <div class="fact"><span class="fact-k">Spesialitet</span><span class="fact-v">KI i kreativ produksjon</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="lenker" class="alt">
+  <h2>Lenker</h2>
+  <p class="sub">Nyttige ressurser</p>
+  <div class="links-list">
+    <a href="https://www.uproar.no" class="link-row" target="_blank" rel="noopener">
+      <div class="link-left">
+        <span class="link-name">Uproar AS</span>
+        <span class="link-desc">Vår offisielle nettside</span>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+    <a href="https://www.linkedin.com" class="link-row" target="_blank" rel="noopener">
+      <div class="link-left">
+        <span class="link-name">LinkedIn</span>
+        <span class="link-desc">Følg oss for faglig innhold om KI og digital kommunikasjon</span>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+    <a href="https://www.instagram.com" class="link-row" target="_blank" rel="noopener">
+      <div class="link-left">
+        <span class="link-name">Instagram</span>
+        <span class="link-desc">Bak kulissene og visuelle prosjekter</span>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+    <a href="https://openai.com" class="link-row" target="_blank" rel="noopener">
+      <div class="link-left">
+        <span class="link-name">OpenAI</span>
+        <span class="link-desc">Verktøy og forskning vi bruker i vårt arbeid</span>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+    <a href="https://www.anthropic.com" class="link-row" target="_blank" rel="noopener">
+      <div class="link-left">
+        <span class="link-name">Anthropic</span>
+        <span class="link-desc">Selskapet bak Claude – en KI vi aktivt bruker</span>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+    <a href="https://www.midjourney.com" class="link-row" target="_blank" rel="noopener">
+      <div class="link-left">
+        <span class="link-name">Midjourney</span>
+        <span class="link-desc">KI-bildegenerering i kreative prosjekter</span>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="kontakt-grid">
+    <div class="k-info">
+      <h2>Kontakt</h2>
+      <div style="margin-top:1rem;">
+        <div class="k-label">Adresse</div>
+        <p>Storgata 1, 0155 Oslo</p>
+        <div class="k-label">Nett og e-post</div>
+        <a href="https://www.uproar.no" target="_blank" rel="noopener">www.uproar.no</a>
+        <a href="mailto:hei@uproar.no">hei@uproar.no</a>
+        <div class="k-label">Telefon</div>
+        <a href="tel:+4722334455">+47 22 33 44 55</a>
+        <div class="k-label">Følg oss</div>
+        <div class="some-row">
+          <a href="https://linkedin.com" class="some-tag" target="_blank" rel="noopener" aria-label="Uproar på LinkedIn">LinkedIn</a>
+          <a href="https://instagram.com" class="some-tag" target="_blank" rel="noopener" aria-label="Uproar på Instagram">Instagram</a>
+          <a href="https://facebook.com" class="some-tag" target="_blank" rel="noopener" aria-label="Uproar på Facebook">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="k-label">Send oss en melding</div>
+      <div class="form">
+        <div class="f-row">
+          <label for="navn">Navn</label>
+          <input type="text" id="navn" name="navn" placeholder="Ditt navn" autocomplete="name">
+        </div>
+        <div class="f-row">
+          <label for="epost">E-post</label>
+          <input type="email" id="epost" name="epost" placeholder="din@epost.no" autocomplete="email">
+        </div>
+        <div class="f-row">
+          <label for="melding">Melding</label>
+          <textarea id="melding" name="melding" placeholder="Hva kan vi hjelpe deg med?"></textarea>
+        </div>
+      </div>
+      <div class="f-submit">
+        <button class="btn filled" onclick="alert('Takk! Vi svarer deg så snart vi kan.')" style="cursor:pointer;font-family:inherit;">Send melding</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">
+    <img src="data:image/jpeg;base64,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" alt="Uproar AS logo">
+    <span>Uproar AS</span>
+  </div>
+  <ul class="f-links" role="list">
+    <li><a href="#tjenester">Tjenester</a></li>
+    <li><a href="#om-oss">Om oss</a></li>
+    <li><a href="#lenker">Lenker</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <p class="f-copy">© 2025 Uproar AS · Org.nr: 123 456 789</p>
+</footer>
+
+<script>
+  const secs = document.querySelectorAll("section[id]");
+  const as = document.querySelectorAll(".nav-links a");
+  window.addEventListener("scroll", () => {
+    let c = "";
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 70) c = s.id; });
+    as.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + c));
+  });
+</script>
+</body>
+</html>
